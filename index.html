@@ -147,18 +147,25 @@
 
     <div class="input-box">
       <span>+91</span>
-      <input type="tel" maxlength="10" placeholder="Enter mobile number" />
+      <input
+        id="mobileInput"
+        type="tel"
+        inputmode="numeric"
+        pattern="[0-9]*"
+        maxlength="10"
+        placeholder="Enter mobile number"
+      />
     </div>
 
     <div class="input-box">
-      <input type="password" placeholder="Enter password" />
+      <input id="passwordInput" type="password" placeholder="Enter password" />
     </div>
 
     <div class="otp-row">
       <div class="input-box">
         <input
           id="otpInput"
-          type="text"
+          type="tel"
           inputmode="numeric"
           pattern="[0-9]*"
           maxlength="6"
@@ -185,6 +192,8 @@
   <div id="toast" class="toast">Captcha is incorrect</div>
 
   <script>
+    const mobileInput = document.getElementById("mobileInput");
+    const passwordInput = document.getElementById("passwordInput");
     const otpBtn = document.getElementById("otpBtn");
     const otpInput = document.getElementById("otpInput");
     const loginBtn = document.getElementById("loginBtn");
@@ -202,12 +211,31 @@
       }, 2500);
     }
 
+    mobileInput.addEventListener("input", () => {
+      mobileInput.value = mobileInput.value.replace(/\D/g, "");
+    });
+
     otpInput.addEventListener("input", () => {
       otpInput.value = otpInput.value.replace(/\D/g, "");
     });
 
     otpBtn.addEventListener("click", () => {
       if (timerInterval) return;
+
+      const mobile = mobileInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!mobile || !password) {
+        showToast("Enter mobile number and password first");
+        return;
+      }
+
+      if (mobile.length !== 10) {
+        showToast("Enter valid 10-digit mobile number");
+        return;
+      }
+
+      otpInput.focus();
 
       let secondsLeft = 60;
       otpBtn.disabled = true;
@@ -235,3 +263,4 @@
   </script>
 </body>
 </html>
+
